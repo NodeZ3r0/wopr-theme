@@ -1,0 +1,26 @@
+(wopr-theme-assets) {
+    handle /wopr-crt-theme.css {
+        root * /etc/caddy/pages
+        file_server
+    }
+    handle /wopr-branding.js {
+        root * /etc/caddy/pages
+        file_server
+    }
+    handle /wopr-mstdn.css {
+        root * /etc/caddy/pages
+        file_server
+    }
+    handle /wopr-gts.css {
+        root * /etc/caddy/pages
+        file_server
+    }
+    handle /wopr-peertube.css {
+        root * /etc/caddy/pages
+        file_server
+    }
+    handle /wopr-element.css {
+        root * /etc/caddy/pages
+        file_server
+    }
+}

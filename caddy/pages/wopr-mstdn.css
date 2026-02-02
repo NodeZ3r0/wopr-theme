@@ -1,0 +1,200 @@
+/* WOPR CRT Theme - Mastodon Overrides */
+
+/* Layout backgrounds */
+.layout-single-column .ui,
+.layout-multiple-columns .ui,
+body.app-body,
+.ui__header,
+.tabs-bar__wrapper,
+.column-header,
+.column-header__button,
+.columns-area,
+.columns-area__panels,
+.columns-area__panels__main,
+.columns-area__panels__pane,
+.drawer__inner,
+.drawer__inner__mastodon,
+.navigation-panel,
+.explore__search-header,
+.search__input,
+.column > .scrollable,
+.item-list,
+.detailed-status__wrapper {
+  background: var(--wopr-bg) !important;
+  color: var(--wopr-text) !important;
+}
+
+/* Column backgrounds */
+.column,
+.drawer__pinner,
+.getting-started,
+.getting-started__wrapper,
+.account__header,
+.account__header__bar,
+.account-timeline__header {
+  background: var(--wopr-bg-dark) !important;
+}
+
+/* Status / post cards */
+.status,
+.status__wrapper,
+.detailed-status,
+.notification,
+.conversation {
+  background: var(--wopr-bg-card) !important;
+  border-bottom: 1px solid var(--wopr-border) !important;
+  color: var(--wopr-text-dim) !important;
+}
+.status:hover, .notification:hover {
+  background: #1a1a1a !important;
+}
+
+/* Display names */
+.display-name__html,
+.display-name strong,
+.detailed-status__display-name strong {
+  color: var(--wopr-green) !important;
+}
+
+/* Usernames / handles */
+.display-name__account,
+.account__display-name,
+.detailed-status__display-name .display-name__account {
+  color: var(--wopr-text-muted) !important;
+}
+
+/* Status text content */
+.status__content,
+.status__content p,
+.reply-indicator__content,
+.detailed-status__content,
+.detailed-status__content p {
+  color: var(--wopr-text-dim) !important;
+}
+
+/* Action bar icons */
+.status__action-bar button,
+.detailed-status__action-bar button,
+.icon-button {
+  color: var(--wopr-text-muted) !important;
+}
+.icon-button:hover, .icon-button.active {
+  color: var(--wopr-green) !important;
+}
+
+/* Compose form */
+.compose-form .autosuggest-textarea__textarea,
+.compose-form .spoiler-input__input,
+.compose-form__modifiers,
+.compose-form__buttons-wrapper,
+.compose-form__publish {
+  background: var(--wopr-bg-input) !important;
+  color: var(--wopr-text) !important;
+  border-color: var(--wopr-border) !important;
+}
+
+/* Publish button */
+.compose-form__publish .compose-form__publish-button-wrapper .button,
+.button.button-tertiary,
+.button {
+  background: var(--wopr-green-dark) !important;
+  color: var(--wopr-green) !important;
+  border: 1px solid var(--wopr-green) !important;
+}
+.button:hover {
+  background: var(--wopr-green) !important;
+  color: var(--wopr-bg) !important;
+}
+
+/* Tabs and navigation */
+.column-header__wrapper,
+.filter-bar,
+.account__section-headline {
+  background: var(--wopr-bg-dark) !important;
+  border-bottom: 1px solid var(--wopr-border) !important;
+}
+.column-header a, .column-header button,
+.filter-bar a, .filter-bar button,
+.account__section-headline a {
+  color: var(--wopr-text-dim) !important;
+}
+.column-header a.active, .filter-bar a.active,
+.account__section-headline a.active {
+  color: var(--wopr-green) !important;
+  border-bottom: 2px solid var(--wopr-green) !important;
+}
+
+/* Search */
+.search__input {
+  background: var(--wopr-bg-input) !important;
+  color: var(--wopr-text) !important;
+  border: 1px solid var(--wopr-border) !important;
+}
+
+/* Modals */
+.modal-root__overlay { background: rgba(0,0,0,0.8) !important; }
+.modal-root__container .modal-layout,
+.modal-root__container .report-modal,
+.modal-root__container .boost-modal,
+.modal-root__container .confirmation-modal,
+.modal-root__container .mute-modal,
+.actions-modal,
+.block-modal {
+  background: var(--wopr-bg-card) !important;
+  border: 1px solid var(--wopr-border-bright) !important;
+  color: var(--wopr-text) !important;
+}
+
+/* Dropdown menus */
+.dropdown-menu {
+  background: var(--wopr-bg-card) !important;
+  border: 1px solid var(--wopr-border-bright) !important;
+}
+.dropdown-menu__item a {
+  color: var(--wopr-text-dim) !important;
+}
+.dropdown-menu__item a:hover {
+  background: var(--wopr-green-dark) !important;
+  color: var(--wopr-green) !important;
+}
+
+/* Empty states */
+.empty-column-indicator,
+.error-column,
+.regeneration-indicator {
+  color: var(--wopr-text-muted) !important;
+  background: var(--wopr-bg) !important;
+}
+
+/* Explore / trending */
+.explore__links-column,
+.explore__search-results,
+.hashtag-bar,
+.trends__item,
+.story {
+  background: var(--wopr-bg) !important;
+}
+.trends__item__name a, .story__details__shared a {
+  color: var(--wopr-green) !important;
+}
+
+/* Server banner */
+.server-banner {
+  background: var(--wopr-bg-card) !important;
+  border: 1px solid var(--wopr-border) !important;
+}
+.server-banner__meta {
+  color: var(--wopr-text-muted) !important;
+}
+
+/* Emojis, polls, media */
+.poll__option { color: var(--wopr-text-dim) !important; }
+.poll__chart { background: var(--wopr-green-dark) !important; }
+.poll__chart.leading { background: var(--wopr-green) !important; }
+
+/* Loading bar */
+.loading-bar { background: var(--wopr-green) !important; }
+
+/* Boost/fav colors */
+.icon-button.active.star-icon { color: var(--wopr-orange) !important; }
+.status__prepend .icon { color: var(--wopr-green-secondary) !important; }

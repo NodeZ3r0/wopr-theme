@@ -1,0 +1,181 @@
+/* WOPR Systems CRT Theme - Base
+   Phosphor green on black terminal aesthetic
+   Injected via Caddy into all WOPR services */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --wopr-green: #00ff41;
+  --wopr-green-secondary: #00cc33;
+  --wopr-green-dim: #88cc88;
+  --wopr-green-dark: #004411;
+  --wopr-green-glow: rgba(0, 255, 65, 0.4);
+  --wopr-bg: #0a0a0a;
+  --wopr-bg-dark: #111111;
+  --wopr-bg-card: #1a1a1a;
+  --wopr-bg-input: #0d0d0d;
+  --wopr-border: #00ff4133;
+  --wopr-border-bright: #00ff4166;
+  --wopr-text: #00ff41;
+  --wopr-text-dim: #88cc88;
+  --wopr-text-muted: #446644;
+  --wopr-orange: #ff8800;
+  --wopr-red: #ff4444;
+  --wopr-cyan: #00ffff;
+  --wopr-font: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+/* === Base Overrides === */
+html, body {
+  background-color: var(--wopr-bg) !important;
+  color: var(--wopr-text) !important;
+  font-family: var(--wopr-font) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* === CRT Scanline Overlay === */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 255, 65, 0.03) 0px,
+    rgba(0, 255, 65, 0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+  z-index: 99999;
+}
+
+/* === CRT Vignette === */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.4) 100%);
+  pointer-events: none;
+  z-index: 99998;
+}
+
+/* === Subtle Screen Flicker === */
+@keyframes wopr-flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.97; }
+  94% { opacity: 1; }
+}
+body {
+  animation: wopr-flicker 8s infinite;
+}
+
+/* === Typography === */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--wopr-font) !important;
+  color: var(--wopr-green) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+a {
+  color: var(--wopr-green) !important;
+  text-decoration: none !important;
+  transition: text-shadow 0.2s ease;
+}
+a:hover {
+  color: var(--wopr-green) !important;
+  text-shadow: 0 0 8px var(--wopr-green-glow);
+}
+
+/* === Form Elements === */
+input, textarea, select {
+  background-color: var(--wopr-bg-input) !important;
+  border: 1px solid var(--wopr-border) !important;
+  color: var(--wopr-text) !important;
+  font-family: var(--wopr-font) !important;
+  border-radius: 2px !important;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--wopr-green) !important;
+  box-shadow: 0 0 6px var(--wopr-green-glow) !important;
+  outline: none !important;
+}
+
+/* === Buttons === */
+button, .btn, [type=submit], [type=button] {
+  font-family: var(--wopr-font) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  border-radius: 2px !important;
+  transition: all 0.2s ease !important;
+}
+
+/* Primary buttons */
+button[type=submit], .btn-primary, .button.button--block {
+  background-color: var(--wopr-green-dark) !important;
+  border: 1px solid var(--wopr-green) !important;
+  color: var(--wopr-green) !important;
+}
+button[type=submit]:hover, .btn-primary:hover, .button.button--block:hover {
+  background-color: var(--wopr-green) !important;
+  color: var(--wopr-bg) !important;
+  box-shadow: 0 0 12px var(--wopr-green-glow) !important;
+}
+
+/* === Cards / Panels === */
+.card, .panel, .box, [class*=card], [class*=panel] {
+  background-color: var(--wopr-bg-card) !important;
+  border: 1px solid var(--wopr-border) !important;
+  border-radius: 2px !important;
+}
+
+/* === Scrollbar === */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--wopr-bg); }
+::-webkit-scrollbar-thumb { background: var(--wopr-green-dark); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--wopr-green-secondary); }
+
+/* === Selection === */
+::selection {
+  background: var(--wopr-green) !important;
+  color: var(--wopr-bg) !important;
+}
+
+/* === WOPR Footer Styling === */
+#wopr-footer {
+  background: var(--wopr-bg) !important;
+  border-top: 1px solid var(--wopr-border) !important;
+  padding: 16px 24px !important;
+  text-align: center !important;
+  font-family: var(--wopr-font) !important;
+  font-size: 11px !important;
+  color: var(--wopr-text-muted) !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  position: relative;
+  z-index: 100;
+}
+#wopr-footer a {
+  color: var(--wopr-green-dim) !important;
+  text-decoration: underline !important;
+}
+#wopr-footer a:hover {
+  color: var(--wopr-green) !important;
+  text-shadow: 0 0 6px var(--wopr-green-glow);
+}
+
+/* === Glow Text Utility === */
+.wopr-glow {
+  text-shadow: 0 0 8px var(--wopr-green-glow), 0 0 16px rgba(0, 255, 65, 0.2);
+}
+
+/* === Hide Software Branding (generic patterns) === */
+[class*=powered-by],
+[class*=footer-credits],
+footer small,
+.about__footer {
+  visibility: hidden !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}

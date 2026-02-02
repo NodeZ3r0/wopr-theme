@@ -1,0 +1,6 @@
+(wopr-nav-inject) {
+    replace {
+        "</head>" "<link rel='stylesheet' href='/wopr-crt-theme.css'>{args[0]}</head>"
+        "</body>" "<script src='/wopr-branding.js' defer></script><script src='https://wopr.systems/static/js/wopr-global-nav.js' defer></script></body>"
+    }
+}

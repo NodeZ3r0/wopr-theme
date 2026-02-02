@@ -1,0 +1,54 @@
+/* WOPR CRT Theme - GoToSocial Overrides */
+
+body, .page {
+  background: var(--wopr-bg) !important;
+  color: var(--wopr-text) !important;
+}
+
+header, nav, .page-header {
+  background: var(--wopr-bg-dark) !important;
+  border-bottom: 1px solid var(--wopr-border) !important;
+}
+
+.profile, .profile-header {
+  background: var(--wopr-bg-card) !important;
+  border: 1px solid var(--wopr-border) !important;
+}
+
+.status, .entry, .thread .status {
+  background: var(--wopr-bg-card) !important;
+  border: 1px solid var(--wopr-border) !important;
+  border-radius: 2px !important;
+  margin-bottom: 4px !important;
+}
+.status:hover { border-color: var(--wopr-border-bright) !important; }
+
+.status .displayname, .status .displayname a { color: var(--wopr-green) !important; }
+.status .username, .status .handle { color: var(--wopr-text-muted) !important; }
+.status .content, .status .content p { color: var(--wopr-text-dim) !important; }
+.status .action-bar button, .status .info { color: var(--wopr-text-muted) !important; }
+.status .action-bar button:hover { color: var(--wopr-green) !important; }
+
+.about, .about-content {
+  background: var(--wopr-bg-card) !important;
+  color: var(--wopr-text-dim) !important;
+}
+
+footer, .footer {
+  background: var(--wopr-bg) !important;
+  border-top: 1px solid var(--wopr-border) !important;
+  color: var(--wopr-text-muted) !important;
+}
+
+/* Forms */
+form input, form textarea {
+  background: var(--wopr-bg-input) !important;
+  border: 1px solid var(--wopr-border) !important;
+  color: var(--wopr-text) !important;
+}
+
+/* Media */
+.media, .media-wrapper {
+  border: 1px solid var(--wopr-border) !important;
+  border-radius: 2px !important;
+}

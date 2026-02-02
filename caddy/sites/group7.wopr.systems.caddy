@@ -1,0 +1,44 @@
+group7.wopr.systems {
+    import honeypot_routes
+    tls nodez3r0@wopr.systems
+    encode gzip
+    import wopr-theme-assets
+
+    # Federation / ActivityPub bypass auth
+    @federation {
+        path /.well-known/* /api/* /static/* /client/* /feeds/* /nodeinfo* /inbox* /outbox*
+    }
+    handle @federation {
+        reverse_proxy 127.0.0.1:9003
+    }
+
+    # Block AI scrapers
+    @ai_scrapers {
+        header_regexp User-Agent (GPTBot|ChatGPT|anthropic|ClaudeBot|cohere|PerplexityBot|Bytespider)
+    }
+    handle @ai_scrapers {
+        respond "AI scraping not permitted" 403
+    }
+
+    # Allow federation bots
+    @fed_bots {
+        header_regexp User-Agent (Googlebot|bingbot|Mastodon|Pleroma|ActivityPub|fediverse)
+    }
+    handle @fed_bots {
+        reverse_proxy 127.0.0.1:9003
+    }
+
+    # Default - Authentik SSO then proxy to PeerTube
+    handle {
+        import authentik-forward-auth
+        reverse_proxy 127.0.0.1:9003 {
+            header_up -Accept-Encoding
+        }
+        import wopr-nav-inject "<link rel='stylesheet' href='/wopr-peertube.css'>"
+    }
+
+    log {
+        output file /var/log/caddy/group7.access.log
+        format json
+    }
+}

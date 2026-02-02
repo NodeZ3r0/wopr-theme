@@ -1,0 +1,582 @@
+{% extends "base/skeleton.html" %}
+
+{% load static %}
+{% load authentik_core %}
+
+{% block head_before %}
+{{ block.super }}
+<link rel="icon" type="image/png" href="/media/public/wopr-favicon.png">
+<link rel="shortcut icon" type="image/x-icon" href="/media/custom/wopr-favicon.ico">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;700&display=swap">
+<link rel="prefetch" href="{{ flow_background_url }}" />
+{% if flow.compatibility_mode and not inspector %}
+<script>ShadyDOM = { force: true };</script>
+{% endif %}
+{% include "base/header_js.html" %}
+<script>
+window.authentik.flow = {
+    "layout": "{{ flow.layout }}",
+};
+
+// Fix favicon
+(function() {
+    function setWOPRFavicon() {
+        document.querySelectorAll('link[rel*="icon"]').forEach(function(el) {
+            if (!el.href.includes('wopr')) el.remove();
+        });
+    }
+    setWOPRFavicon();
+    setTimeout(setWOPRFavicon, 100);
+    setTimeout(setWOPRFavicon, 500);
+})();
+
+// WOPR ANIMATED GRID - Created entirely via JS with inline styles
+(function() {
+    function createGrid() {
+        if (document.getElementById('wopr-grid-overlay')) return;
+        var g = document.createElement('div');
+        g.id = 'wopr-grid-overlay';
+        g.setAttribute('style',
+            'position:fixed;top:0;left:0;width:100vw;height:100vh;' +
+            'z-index:999999;pointer-events:none;' +
+            'background-image:linear-gradient(rgba(0,255,65,0.15) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,65,0.15) 1px,transparent 1px);' +
+            'background-size:40px 40px;'
+        );
+        document.body.appendChild(g);
+
+        // Animate with JS since CSS @keyframes might not work
+        var opacity = 1;
+        var direction = -1;
+        var size = 40;
+        var sizeDir = 1;
+        setInterval(function() {
+            opacity += direction * 0.008;
+            size += sizeDir * 0.03;
+            if (opacity <= 0.4) direction = 1;
+            if (opacity >= 1) direction = -1;
+            if (size >= 42) sizeDir = -1;
+            if (size <= 40) sizeDir = 1;
+            g.style.opacity = opacity;
+            g.style.backgroundSize = size + 'px ' + size + 'px';
+        }, 30);
+    }
+
+    if (document.body) {
+        createGrid();
+    } else {
+        document.addEventListener('DOMContentLoaded', createGrid);
+    }
+})();
+
+// WOPR BRANDING - Hide "Powered by authentik" but KEEP enrollment/recovery links
+(function() {
+    function removeAuthentikBranding() {
+        // Hide pf-c-login__footer (contains "Powered by authentik" <li>)
+        document.querySelectorAll('.pf-c-login__footer').forEach(function(el) {
+            el.setAttribute('style', 'display:none!important;visibility:hidden!important;height:0!important;');
+        });
+
+        // Remove any text containing "Powered by authentik"
+        document.querySelectorAll('*').forEach(function(el) {
+            if (el.childNodes.length === 1 && el.childNodes[0].nodeType === 3) {
+                var text = el.textContent.toLowerCase();
+                if (text.includes('powered by authentik')) {
+                    el.style.display = 'none';
+                    el.textContent = '';
+                }
+            }
+        });
+
+        // Force outer elements to center - no scroll
+        document.querySelectorAll('ak-flow-executor, ak-flow-shell').forEach(function(el) {
+            el.setAttribute('style', 'display:flex!important;justify-content:center!important;align-items:center!important;width:100%!important;height:100vh!important;max-height:100vh!important;overflow:hidden!important;');
+        });
+
+        // Check shadow DOMs
+        document.querySelectorAll('ak-flow-shell, ak-flow-executor, ak-flow-shell-card, ak-stage-identification').forEach(function(component) {
+            if (component.shadowRoot) {
+                // Force ALL container elements to center via inline styles
+                component.shadowRoot.querySelectorAll('.pf-c-login').forEach(function(el) {
+                    el.setAttribute('style', 'display:flex!important;justify-content:center!important;align-items:center!important;height:100vh!important;max-height:100vh!important;overflow:hidden!important;width:100%!important;background:transparent!important;grid-template-columns:1fr!important;');
+                });
+                component.shadowRoot.querySelectorAll('.pf-c-login__container').forEach(function(el) {
+                    el.setAttribute('style', 'display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:100%!important;max-width:500px!important;margin:0 auto!important;background:transparent!important;grid-column:1/-1!important;');
+                });
+                component.shadowRoot.querySelectorAll('.ak-login-container').forEach(function(el) {
+                    el.setAttribute('style', 'display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;width:100%!important;height:100vh!important;max-height:100vh!important;overflow:hidden!important;margin:0!important;padding:0!important;');
+                });
+                component.shadowRoot.querySelectorAll('.pf-c-login__main').forEach(function(el) {
+                    el.setAttribute('style', 'width:100%!important;max-width:450px!important;margin:0 auto!important;padding:20px!important;background:transparent!important;grid-column:1/-1!important;');
+                });
+                // Fix the ak-brand container - it wraps the logo img
+                component.shadowRoot.querySelectorAll('.ak-brand').forEach(function(el) {
+                    el.setAttribute('style', 'display:flex!important;justify-content:center!important;align-items:center!important;width:100%!important;max-width:100%!important;margin:0 auto 10px auto!important;padding:0!important;box-sizing:border-box!important;');
+                });
+                // Fix the actual logo img inside ak-brand
+                component.shadowRoot.querySelectorAll('.ak-brand img, .pf-c-brand, img.pf-c-brand').forEach(function(el) {
+                    el.setAttribute('style', 'display:block!important;margin:0 auto!important;padding:0!important;padding-top:0!important;max-height:150px!important;max-width:240px!important;width:auto!important;height:auto!important;');
+                });
+                // Fix caret/cursor color and kill any red outlines on ALL elements
+                component.shadowRoot.querySelectorAll('input, textarea, select').forEach(function(el) {
+                    el.style.caretColor = '#00ff41';
+                    el.style.outline = 'none';
+                });
+                // Kill any red blinking cursor / outline on ANY element in shadow DOM
+                component.shadowRoot.querySelectorAll('*').forEach(function(el) {
+                    var cs = window.getComputedStyle(el);
+                    if (cs.caretColor === 'red' || cs.caretColor === 'rgb(255, 0, 0)') {
+                        el.style.caretColor = '#00ff41';
+                    }
+                    if (cs.outlineColor === 'red' || cs.outlineColor === 'rgb(255, 0, 0)') {
+                        el.style.outline = 'none';
+                    }
+                });
+
+                // KILL the red line - it's the pf-c-background-image in the grid's right column
+                component.shadowRoot.querySelectorAll('.pf-c-background-image, .pf-c-background-image *').forEach(function(el) {
+                    el.setAttribute('style', 'display:none!important;visibility:hidden!important;width:0!important;height:0!important;opacity:0!important;pointer-events:none!important;position:absolute!important;left:-9999px!important;');
+                });
+                // Also hide SVG filter defs
+                component.shadowRoot.querySelectorAll('svg').forEach(function(el) {
+                    el.setAttribute('style', 'display:none!important;width:0!important;height:0!important;position:absolute!important;');
+                });
+
+                // Hide pf-c-login__footer (Powered by authentik) inside shadow DOM
+                component.shadowRoot.querySelectorAll('.pf-c-login__footer').forEach(function(el) {
+                    el.setAttribute('style', 'display:none!important;');
+                });
+
+                // Find and hide powered by text in shadow DOM
+                var walker = document.createTreeWalker(component.shadowRoot, NodeFilter.SHOW_TEXT);
+                while (walker.nextNode()) {
+                    if (walker.currentNode.textContent.toLowerCase().includes('powered by authentik')) {
+                        walker.currentNode.textContent = '';
+                    }
+                }
+
+                // Inject CSS into shadow root
+                if (!component.shadowRoot.querySelector('#wopr-hide-footer')) {
+                    var style = document.createElement('style');
+                    style.id = 'wopr-hide-footer';
+                    style.textContent = [
+                        // Hide "Powered by authentik" footer
+                        '.pf-c-login__footer { display: none !important; }',
+                        // KEEP footer band visible (enrollment/recovery links)
+                        '.pf-c-login__main-footer-band { display: block !important; visibility: visible !important; background: transparent !important; border: none !important; padding: 10px 0 !important; }',
+                        '.pf-c-login__main-footer-band-item { display: block !important; visibility: visible !important; margin: 5px 0 !important; }',
+                        '.pf-c-login__main-footer-band-item a { color: #00ff41 !important; font-size: 13px !important; text-transform: uppercase !important; letter-spacing: 1px !important; }',
+                        '.pf-c-login__main-footer-band-item a:hover { color: #ffffff !important; text-shadow: 0 0 10px rgba(0, 255, 65, 0.8) !important; }',
+                        // Keep main footer and links visible
+                        '.pf-c-login__main-footer { display: block !important; visibility: visible !important; opacity: 1 !important; height: auto !important; overflow: visible !important; }',
+                        '.pf-c-login__main-footer-links { display: flex !important; visibility: visible !important; opacity: 1 !important; height: auto !important; }',
+                        '.pf-c-login__main-footer-links a { color: #00ff41 !important; }',
+                        '.pf-c-login__main-footer-links a:hover { color: #ffffff !important; text-shadow: 0 0 10px rgba(0, 255, 65, 0.8) !important; }',
+                        // Logo spacing and centering
+                        '.pf-c-login__main-header { padding: 10px 20px 0 !important; text-align: center !important; width: 100% !important; }',
+                        '.pf-c-brand, img.pf-c-brand { display: block !important; margin: 0 auto 10px auto !important; padding-top: 0 !important; max-height: 150px !important; width: auto !important; max-width: 240px !important; }',
+                        '@media (max-width: 768px) { .pf-c-brand, img.pf-c-brand { max-width: 160px !important; max-height: 100px !important; } }',
+                        '.pf-c-title { margin-top: 5px !important; margin-bottom: 5px !important; text-align: center !important; }',
+                        '.pf-c-title::after { margin-top: 5px !important; margin-bottom: 5px !important; }',
+                        '.ak-brand { display: block !important; margin: 0 auto 10px auto !important; text-align: center !important; width: 100% !important; }',
+                        '#wopr-injected-logo { display: block !important; margin: 0 auto 10px auto !important; max-height: 150px !important; width: auto !important; max-width: 240px !important; }',
+                        '@media (max-width: 768px) { #wopr-injected-logo { max-width: 160px !important; max-height: 100px !important; } }',
+                        '.pf-c-login__main-body { padding: 5px 30px 10px !important; }',
+                        '.pf-c-form__group { margin-bottom: 8px !important; }',
+                        '.pf-c-login__main-footer { padding: 5px 30px 10px !important; }',
+                        '.pf-c-login__main-footer-band { padding: 5px 0 !important; }',
+                        '.pf-c-login__main-footer-band-item { margin: 3px 0 !important; }',
+                        '.pf-c-login__main-footer::after { margin-top: 8px !important; }',
+                        // Center the header content
+                        '.pf-c-login__header { text-align: center !important; display: flex !important; flex-direction: column !important; align-items: center !important; width: 100% !important; }',
+                        // Force entire login container to center - override PatternFly grid - KILL RIGHT COLUMN
+                        '.pf-c-login { display: flex !important; justify-content: center !important; align-items: center !important; height: 100vh !important; max-height: 100vh !important; overflow: hidden !important; grid-template-columns: 1fr !important; grid-template-areas: none !important; }',
+                        '.pf-c-login__container { display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; width: 100% !important; max-width: 500px !important; margin: 0 auto !important; grid-column: 1 / -1 !important; grid-area: unset !important; grid-template-columns: 1fr !important; grid-template-areas: none !important; }',
+                        '.pf-c-login__main { width: 100% !important; max-width: 450px !important; margin: 0 auto !important; grid-column: 1 / -1 !important; grid-area: unset !important; padding: 20px !important; }',
+                        '.ak-login-container { display: flex !important; flex-direction: column !important; justify-content: center !important; align-items: center !important; width: 100% !important; height: 100vh !important; max-height: 100vh !important; overflow: hidden !important; padding: 0 !important; margin: 0 !important; }',
+                        '.pf-c-background-image { display: none !important; width: 0 !important; height: 0 !important; position: absolute !important; left: -9999px !important; }',
+                        '.pf-c-background-image::before { display: none !important; width: 0 !important; height: 0 !important; }',
+                        '.pf-c-background-image::after { display: none !important; width: 0 !important; height: 0 !important; }',
+                        '* { caret-color: #00ff41 !important; }',
+                        'input, textarea, select { caret-color: #00ff41 !important; outline: none !important; }',
+                        '*:focus { outline-color: #00ff41 !important; }',
+                        ':host { border: none !important; outline: none !important; --ak-accent: #00ff41 !important; }',
+                        ':root, :host { --ak-accent: #00ff41 !important; }',
+                        '.pf-c-page, .pf-c-login, .ak-login-container, .pf-c-login__container { border: none !important; outline: none !important; }'
+                    ].join(' ');
+                    component.shadowRoot.appendChild(style);
+                }
+
+                // Force logo to be visible - find existing or create new
+                var logoFound = false;
+                component.shadowRoot.querySelectorAll('img.pf-c-brand, .pf-c-brand, .ak-brand img, img[src*="wopr"], img[src*="logo"]').forEach(function(img) {
+                    img.setAttribute('style', 'display:block!important;margin:0 auto 10px auto!important;padding-top:0!important;max-height:150px!important;width:auto!important;max-width:240px!important;visibility:visible!important;opacity:1!important;filter:drop-shadow(0 0 20px rgba(0,255,65,0.5))!important;');
+                    logoFound = true;
+                });
+                component.shadowRoot.querySelectorAll('.ak-brand').forEach(function(el) {
+                    el.setAttribute('style', 'display:flex!important;justify-content:center!important;align-items:center!important;width:100%!important;max-width:100%!important;margin:0 auto 10px auto!important;padding:0!important;box-sizing:border-box!important;visibility:visible!important;opacity:1!important;');
+                });
+                // Make header visible and centered
+                component.shadowRoot.querySelectorAll('.pf-c-login__header').forEach(function(el) {
+                    el.setAttribute('style', 'display:flex!important;flex-direction:column!important;align-items:center!important;visibility:visible!important;text-align:center!important;padding:10px 20px 0!important;width:100%!important;');
+                });
+
+                // If no logo found, inject one before the title
+                if (!logoFound && !component.shadowRoot.querySelector('#wopr-injected-logo')) {
+                    var titleEl = component.shadowRoot.querySelector('.pf-c-title, h1');
+                    var headerEl = component.shadowRoot.querySelector('.pf-c-login__main-header, .pf-c-login__header, .pf-c-card__header');
+                    var target = headerEl || (titleEl ? titleEl.parentNode : null);
+                    if (target) {
+                        var logo = document.createElement('img');
+                        logo.id = 'wopr-injected-logo';
+                        logo.src = '/media/custom/images/wopr-logo.png';
+                        logo.alt = 'WOPR Systems';
+                        logo.setAttribute('style', 'display:block!important;margin:0 auto 10px auto!important;max-height:150px!important;width:auto!important;max-width:240px!important;filter:drop-shadow(0 0 20px rgba(0,255,65,0.5))!important;');
+                        if (titleEl && titleEl.parentNode === target) {
+                            target.insertBefore(logo, titleEl);
+                        } else {
+                            target.insertBefore(logo, target.firstChild);
+                        }
+                    }
+                }
+            }
+        });
+
+        // Kill background image elements in outer document
+        document.querySelectorAll('.pf-c-background-image').forEach(function(el) {
+            el.setAttribute('style', 'display:none!important;width:0!important;height:0!important;position:absolute!important;left:-9999px!important;');
+        });
+
+        // Fix logo in main document
+        document.querySelectorAll('img[alt*="authentik"], img[src*="authentik"]').forEach(function(img) {
+            img.src = '/media/public/wopr-systems-logo-gear-square.png';
+            img.alt = 'WOPR Systems';
+            img.setAttribute('style', 'display:block!important;margin:0 auto 30px auto!important;max-width:160px!important;height:auto!important;');
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', removeAuthentikBranding);
+    } else {
+        removeAuthentikBranding();
+    }
+
+    var observer = new MutationObserver(removeAuthentikBranding);
+    function startObserver() {
+        if (document.body) {
+            observer.observe(document.body, { childList: true, subtree: true });
+        } else {
+            setTimeout(startObserver, 10);
+        }
+    }
+    startObserver();
+
+    setInterval(removeAuthentikBranding, 300);
+})();
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;700&display=swap');
+
+/* CRT Theme Override */
+:root {
+    --ak-flow-background: none !important;
+    --ak-accent: #00ff41 !important;
+    --pf-c-login--grid-template-columns: 1fr !important;
+    --pf-c-login__main--GridArea: unset !important;
+}
+
+html, body {
+    background: #000000 !important;
+    font-family: 'Exo 2', sans-serif !important;
+    border: none !important;
+    outline: none !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+}
+
+/* Force entire page to center - no scrolling */
+ak-flow-executor, ak-flow-shell {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+    overflow: hidden !important;
+}
+
+/* Login container styling */
+.pf-c-login {
+    background: transparent !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+}
+
+.pf-c-login__container {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+    max-width: 500px !important;
+    margin: 0 auto !important;
+}
+
+.pf-c-login__main {
+    background: rgba(0, 0, 0, 0.85) !important;
+    border: 2px solid #00ff41 !important;
+    box-shadow: 0 0 40px rgba(0, 255, 65, 0.3), inset 0 0 60px rgba(0, 255, 65, 0.05) !important;
+    border-radius: 0 !important;
+    max-width: 450px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 20px !important;
+}
+
+.pf-c-login__main-header {
+    padding: 10px 40px 0 !important;
+    text-align: center !important;
+}
+
+/* Logo fix - proper sizing with margin below and centering */
+.pf-c-brand, img.pf-c-brand {
+    max-width: 240px !important;
+    width: auto !important;
+    max-height: 150px !important;
+    height: auto !important;
+    filter: drop-shadow(0 0 20px rgba(0, 255, 65, 0.5)) !important;
+    margin: 0 auto 10px auto !important;
+    display: block !important;
+    object-fit: contain !important;
+}
+
+@media (max-width: 768px) {
+    .pf-c-brand, img.pf-c-brand {
+        max-width: 160px !important;
+        max-height: 100px !important;
+    }
+}
+
+.pf-c-login__main-header-desc {
+    color: #00ff41 !important;
+    font-family: 'Exo 2', sans-serif !important;
+    font-size: 14px !important;
+    margin-top: 10px !important;
+    text-shadow: 0 0 10px rgba(0, 255, 65, 0.5) !important;
+}
+
+/* Title - separate from logo */
+.pf-c-title, .pf-c-login__main-header .pf-c-title {
+    color: #00ff41 !important;
+    font-family: 'Orbitron', monospace !important;
+    font-weight: 700 !important;
+    text-shadow: 0 0 20px rgba(0, 255, 65, 0.6) !important;
+    letter-spacing: 2px !important;
+    margin-top: 2px !important;
+    margin-bottom: 2px !important;
+    text-align: center !important;
+}
+
+/* Form body */
+.pf-c-login__main-body {
+    padding: 5px 40px 10px !important;
+}
+
+/* Labels */
+.pf-c-form__label, label {
+    color: #00ff41 !important;
+    font-family: 'Exo 2', sans-serif !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    font-size: 12px !important;
+}
+
+/* Inputs */
+.pf-c-form-control, input[type="text"], input[type="password"], input[type="email"] {
+    background: rgba(0, 0, 0, 0.9) !important;
+    border: 2px solid #00ff41 !important;
+    color: #00ff41 !important;
+    font-family: 'Exo 2', sans-serif !important;
+    padding: 14px !important;
+    border-radius: 0 !important;
+    box-shadow: 0 0 15px rgba(0, 255, 65, 0.2), inset 0 0 10px rgba(0, 255, 65, 0.05) !important;
+    font-size: 14px !important;
+}
+
+.pf-c-form-control:focus, input:focus {
+    border-color: #ffffff !important;
+    box-shadow: 0 0 30px rgba(0, 255, 65, 0.5), inset 0 0 15px rgba(0, 255, 65, 0.1) !important;
+    outline: none !important;
+}
+
+.pf-c-form-control::placeholder, input::placeholder {
+    color: #006622 !important;
+}
+
+/* Buttons */
+.pf-c-button.pf-m-primary {
+    background: linear-gradient(145deg, #00ff41, #00cc33) !important;
+    border: 2px solid #00ff41 !important;
+    color: #000000 !important;
+    font-family: 'Exo 2', sans-serif !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 2px !important;
+    padding: 14px 30px !important;
+    border-radius: 0 !important;
+    box-shadow: 0 0 30px rgba(0, 255, 65, 0.4) !important;
+    transition: all 0.3s ease !important;
+    font-size: 14px !important;
+}
+
+.pf-c-button.pf-m-primary:hover {
+    background: linear-gradient(145deg, #00cc33, #009926) !important;
+    box-shadow: 0 0 50px rgba(0, 255, 65, 0.7) !important;
+    transform: translateY(-2px) !important;
+    border-color: #ffffff !important;
+}
+
+/* Hide "Powered by authentik" footer ONLY */
+.pf-c-login__footer {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    overflow: hidden !important;
+}
+
+/* KEEP footer band VISIBLE - contains enrollment/recovery links */
+.pf-c-login__main-footer-band {
+    display: block !important;
+    visibility: visible !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 10px 0 !important;
+    text-align: center !important;
+}
+
+.pf-c-login__main-footer-band-item {
+    display: block !important;
+    visibility: visible !important;
+    margin: 5px 0 !important;
+}
+
+.pf-c-login__main-footer-band-item a {
+    color: #00ff41 !important;
+    font-family: 'Exo 2', sans-serif !important;
+    font-size: 13px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    text-decoration: none !important;
+}
+
+.pf-c-login__main-footer-band-item a:hover {
+    color: #ffffff !important;
+    text-shadow: 0 0 10px rgba(0, 255, 65, 0.8) !important;
+}
+
+/* KEEP footer and footer links visible for registration/recovery */
+.pf-c-login__main-footer {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 5px 30px 10px !important;
+    text-align: center !important;
+}
+
+.pf-c-login__main-footer-links {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    height: auto !important;
+    overflow: visible !important;
+    justify-content: center !important;
+    gap: 20px !important;
+    flex-wrap: wrap !important;
+}
+
+.pf-c-login__main-footer-links-item {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.pf-c-login__main-footer-links-item a,
+.pf-c-login__main-footer a {
+    color: #00ff41 !important;
+    font-family: 'Exo 2', sans-serif !important;
+    font-size: 13px !important;
+    text-decoration: none !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+}
+
+.pf-c-login__main-footer-links-item a:hover,
+.pf-c-login__main-footer a:hover {
+    color: #ffffff !important;
+    text-shadow: 0 0 10px rgba(0, 255, 65, 0.8) !important;
+}
+
+/* Links */
+a, .pf-c-login a {
+    color: #00ff41 !important;
+    text-decoration: none !important;
+}
+
+a:hover {
+    color: #ffffff !important;
+    text-shadow: 0 0 10px rgba(0, 255, 65, 0.8) !important;
+}
+
+/* Helper text */
+.pf-c-form__helper-text {
+    color: #00aa33 !important;
+}
+
+/* Alert styling */
+.pf-c-alert {
+    background: rgba(255, 68, 68, 0.1) !important;
+    border: 1px solid #ff4444 !important;
+    color: #ff4444 !important;
+}
+
+/* Loading indicator */
+ak-loading {
+    color: #00ff41 !important;
+}
+
+/* Message container */
+ak-message-container {
+    position: relative;
+    z-index: 10;
+}
+
+/* Kill any red cursor/caret/outline globally */
+* {
+    caret-color: #00ff41 !important;
+}
+*:focus {
+    outline-color: #00ff41 !important;
+}
+input, textarea, select, [contenteditable] {
+    caret-color: #00ff41 !important;
+    outline: none !important;
+}
+</style>
+{% endblock %}
+
+{% block head %}
+<script src="{% versioned_script 'dist/flow/FlowInterface-%v.js' %}" type="module"></script>
+{% endblock %}
+
+{% block body %}
+<ak-message-container></ak-message-container>
+<ak-flow-executor flowSlug="{{ flow.slug }}">
+    <ak-loading></ak-loading>
+</ak-flow-executor>
+{% endblock %}

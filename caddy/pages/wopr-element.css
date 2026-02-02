@@ -1,0 +1,83 @@
+/* WOPR CRT Theme - Element/Chat Overrides */
+
+body, .mx_MatrixChat {
+  background: var(--wopr-bg) !important;
+  color: var(--wopr-text) !important;
+}
+
+/* Left panel */
+.mx_LeftPanel, .mx_SpacePanel, .mx_RoomList {
+  background: var(--wopr-bg-dark) !important;
+}
+
+/* Room list items */
+.mx_RoomTile, .mx_RoomSublist {
+  color: var(--wopr-text-dim) !important;
+}
+.mx_RoomTile:hover, .mx_RoomTile_selected {
+  background: var(--wopr-bg-card) !important;
+}
+.mx_RoomTile_selected {
+  border-left: 2px solid var(--wopr-green) !important;
+}
+
+/* Room header */
+.mx_RoomHeader {
+  background: var(--wopr-bg-dark) !important;
+  border-bottom: 1px solid var(--wopr-border) !important;
+}
+.mx_RoomHeader_name { color: var(--wopr-green) !important; }
+
+/* Message timeline */
+.mx_RoomView_body, .mx_MessagePanel, .mx_ScrollPanel {
+  background: var(--wopr-bg) !important;
+}
+
+/* Messages */
+.mx_EventTile, .mx_EventTile_line {
+  color: var(--wopr-text-dim) !important;
+}
+.mx_EventTile .mx_SenderProfile { color: var(--wopr-green) !important; }
+.mx_EventTile .mx_MessageTimestamp { color: var(--wopr-text-muted) !important; }
+
+/* Composer */
+.mx_MessageComposer, .mx_BasicMessageComposer {
+  background: var(--wopr-bg-input) !important;
+  border: 1px solid var(--wopr-border) !important;
+  color: var(--wopr-text) !important;
+}
+
+/* Right panel */
+.mx_RightPanel, .mx_MemberList, .mx_MemberInfo {
+  background: var(--wopr-bg-dark) !important;
+  border-left: 1px solid var(--wopr-border) !important;
+}
+
+/* Dialogs / modals */
+.mx_Dialog_wrapper .mx_Dialog {
+  background: var(--wopr-bg-card) !important;
+  border: 1px solid var(--wopr-border-bright) !important;
+  color: var(--wopr-text) !important;
+}
+
+/* Buttons */
+.mx_AccessibleButton_kind_primary {
+  background: var(--wopr-green-dark) !important;
+  color: var(--wopr-green) !important;
+  border: 1px solid var(--wopr-green) !important;
+}
+.mx_AccessibleButton_kind_primary:hover {
+  background: var(--wopr-green) !important;
+  color: var(--wopr-bg) !important;
+}
+
+/* Settings */
+.mx_TabbedView, .mx_SettingsTab {
+  background: var(--wopr-bg) !important;
+  color: var(--wopr-text-dim) !important;
+}
+
+/* Welcome / auth */
+.mx_Welcome, .mx_AuthPage, .mx_Login {
+  background: var(--wopr-bg) !important;
+}

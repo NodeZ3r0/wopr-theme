@@ -1,0 +1,58 @@
+/* WOPR CRT Theme - PeerTube Overrides */
+
+body, .root {
+  background: var(--wopr-bg) !important;
+  color: var(--wopr-text) !important;
+}
+
+/* Header / menu */
+.header, my-header, .top-nav, menu {
+  background: var(--wopr-bg-dark) !important;
+  border-bottom: 1px solid var(--wopr-border) !important;
+}
+
+.header .icon-type { filter: brightness(0) invert(1) sepia(1) saturate(50) hue-rotate(90deg) !important; }
+
+/* Left menu */
+my-menu, .menu-wrapper, .sub-menu {
+  background: var(--wopr-bg-dark) !important;
+  border-right: 1px solid var(--wopr-border) !important;
+}
+my-menu a, .menu-wrapper a { color: var(--wopr-text-dim) !important; }
+my-menu a:hover, my-menu a.active { color: var(--wopr-green) !important; background: var(--wopr-green-dark) !important; }
+
+/* Video cards */
+my-video-miniature, .video-miniature, .video-info {
+  background: var(--wopr-bg-card) !important;
+  color: var(--wopr-text-dim) !important;
+}
+.video-miniature-name a, .video-info-name a { color: var(--wopr-green) !important; }
+.video-miniature-account, .video-miniature-channel { color: var(--wopr-text-muted) !important; }
+
+/* Video watch page */
+.video-info .video-info-name h1 { color: var(--wopr-green) !important; }
+.video-info-date-views, .video-info-by { color: var(--wopr-text-muted) !important; }
+
+/* Comments */
+.comment, my-video-comment {
+  background: var(--wopr-bg-card) !important;
+  border: 1px solid var(--wopr-border) !important;
+  color: var(--wopr-text-dim) !important;
+}
+
+/* Player */
+.vjs-peertube, .video-js { background: #000 !important; }
+.vjs-control-bar { background: var(--wopr-bg-dark) !important; }
+
+/* Pagination, buttons */
+my-action-dropdown .dropdown-menu {
+  background: var(--wopr-bg-card) !important;
+  border: 1px solid var(--wopr-border-bright) !important;
+}
+
+/* Search */
+my-search-typeahead input, .search-input input {
+  background: var(--wopr-bg-input) !important;
+  border: 1px solid var(--wopr-border) !important;
+  color: var(--wopr-text) !important;
+}

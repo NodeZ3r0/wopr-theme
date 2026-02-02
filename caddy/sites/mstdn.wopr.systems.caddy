@@ -1,0 +1,32 @@
+mstdn.wopr.systems {
+    import honeypot_routes
+    tls nodez3r0@wopr.systems
+
+    import wopr-theme-assets
+
+    handle /auth/sign_in {
+        reverse_proxy 127.0.0.1:3333 {
+            header_down -Content-Security-Policy
+            header_up -Accept-Encoding
+        }
+        replace {
+            "</body>" "<script src='/sso-autoclick.js'></script></body>"
+        }
+    }
+
+    handle /sso-autoclick.js {
+        root * /etc/caddy/pages
+        file_server
+    }
+
+    handle /api/v1/streaming* {
+        reverse_proxy 127.0.0.1:4000
+    }
+
+    handle {
+        reverse_proxy 127.0.0.1:3333 {
+            header_up -Accept-Encoding
+        }
+        import wopr-nav-inject "<link rel='stylesheet' href='/wopr-mstdn.css'>"
+    }
+}

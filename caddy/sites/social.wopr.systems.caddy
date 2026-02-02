@@ -1,0 +1,11 @@
+social.wopr.systems {
+    import wopr-theme-assets
+
+    handle {
+        reverse_proxy 127.0.0.1:8080 {
+            header_up -Accept-Encoding
+        }
+        import wopr-nav-inject "<link rel='stylesheet' href='/wopr-gts.css'>"
+        encode gzip
+    }
+}

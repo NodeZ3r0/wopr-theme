@@ -1,0 +1,42 @@
+forum.wopr.systems {
+    import honeypot_routes
+    import wopr-theme-assets
+
+    # ActivityPub/Federation endpoints - must remain public
+    handle /api/* {
+        reverse_proxy 127.0.0.1:8536
+    }
+
+    handle /pictrs/* {
+        reverse_proxy 127.0.0.1:8536
+    }
+
+    handle /feeds/* {
+        reverse_proxy 127.0.0.1:8536
+    }
+
+    handle /nodeinfo/* {
+        reverse_proxy 127.0.0.1:8536
+    }
+
+    handle /.well-known/* {
+        reverse_proxy 127.0.0.1:8536
+    }
+
+    @activitypub {
+        header Accept *application/activity+json*
+    }
+
+    handle @activitypub {
+        reverse_proxy 127.0.0.1:8536
+    }
+
+    # Web UI - protected by Authentik
+    handle {
+        import authentik-forward-auth
+        reverse_proxy 127.0.0.1:1234 {
+            header_up -Accept-Encoding
+        }
+        import wopr-nav-inject ""
+    }
+}

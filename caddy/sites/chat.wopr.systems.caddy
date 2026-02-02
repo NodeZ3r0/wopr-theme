@@ -1,0 +1,16 @@
+chat.wopr.systems {
+    import honeypot_routes
+    tls nodez3r0@wopr.systems
+    import wopr-theme-assets
+
+    handle {
+        reverse_proxy 127.0.0.1:8009 {
+            header_up -Accept-Encoding
+        }
+        import wopr-nav-inject "<link rel='stylesheet' href='/wopr-element.css'>"
+    }
+
+    log {
+        output file /var/log/caddy/chat.access.log
+    }
+}
