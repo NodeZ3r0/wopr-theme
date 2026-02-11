@@ -36,7 +36,13 @@ forum.wopr.systems {
         import authentik-forward-auth
         reverse_proxy 127.0.0.1:1234 {
             header_up -Accept-Encoding
+            # Strip upstream CSP
+            header_down -Content-Security-Policy
+            header_down -Content-Security-Policy-Report-Only
         }
         import wopr-nav-inject ""
+        
+        # Set our own permissive CSP
+        header Content-Security-Policy "default-src * 'self' data: blob:; script-src * 'self' 'unsafe-inline' 'unsafe-eval' data: blob:; style-src * 'self' 'unsafe-inline'; font-src * 'self' data:; img-src * 'self' data: blob:; connect-src * 'self' wss: ws:; frame-ancestors 'self'"
     }
 }

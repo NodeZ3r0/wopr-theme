@@ -21,6 +21,7 @@
 body {
   background-color: #0a0a0a !important;
   color: #00ff41 !important;
+  padding-bottom: 60px !important;
 }
 
 /* Scanline */
@@ -30,7 +31,64 @@ body::before {
   top: 0; left: 0; right: 0; bottom: 0;
   background: repeating-linear-gradient(0deg, rgba(0,255,65,0.03) 0px, rgba(0,255,65,0.03) 1px, transparent 1px, transparent 3px);
   pointer-events: none;
-  z-index: 99999;
+  z-index: 99998;
+}
+
+/* ===== WOPR FOOTER FIX ===== */
+#wopr-footer {
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  background: linear-gradient(180deg, #111111 0%, #0a0a0a 100%) !important;
+  border-top: 2px solid #00ff41 !important;
+  color: #00ff41 !important;
+  padding: 12px 20px !important;
+  text-align: center !important;
+  font-size: 12px !important;
+  letter-spacing: 2px !important;
+  text-transform: uppercase !important;
+  z-index: 99990 !important;
+  box-shadow: 0 -5px 20px rgba(0, 255, 65, 0.2) !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 5px !important;
+}
+
+#wopr-footer a {
+  color: #00ff41 !important;
+  text-decoration: none !important;
+}
+
+#wopr-footer a:hover {
+  color: #33ff66 !important;
+  text-shadow: 0 0 8px rgba(0, 255, 65, 0.6) !important;
+}
+
+/* ===== NAV/AI BUTTON OVERLAY FIX ===== */
+.wopr-gnav-container,
+#woprGnavContainer {
+  position: fixed !important;
+  z-index: 2147483646 !important;
+}
+
+.wopr-gai-trigger,
+#woprGaiTrigger {
+  position: fixed !important;
+  z-index: 2147483646 !important;
+}
+
+.wopr-gai-container,
+#woprGaiContainer {
+  position: fixed !important;
+  z-index: 2147483647 !important;
+}
+
+/* Ensure nav/AI dont get covered by Lemmy elements */
+.navbar, nav.navbar {
+  z-index: 1030 !important;
 }
 
 /* Navbar */
@@ -64,6 +122,31 @@ body::before {
 /* Post titles */
 .post-title a, .post-listing h5 a {
   color: #00ff41 !important;
+}
+
+/* Page headers */
+h1, h2, h3, .h1, .h2, .h3 {
+  color: #00ff41 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 3px !important;
+}
+
+/* Community list table */
+table, .table {
+  color: #88cc88 !important;
+}
+table th, .table th {
+  color: #00ff41 !important;
+  border-color: rgba(0,255,65,0.3) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 2px !important;
+  background: #111111 !important;
+}
+table td, .table td {
+  border-color: rgba(0,255,65,0.15) !important;
+}
+table tbody tr:hover {
+  background: rgba(0,255,65,0.05) !important;
 }
 
 /* Sidebar */
@@ -132,15 +215,10 @@ body::before {
 }
 .modal-header, .modal-footer { border-color: rgba(0,255,65,0.2) !important; }
 
-/* Tables */
-.table { color: #88cc88 !important; --bs-table-bg: #0a0a0a; }
-.table th { color: #00ff41 !important; border-color: rgba(0,255,65,0.2) !important; }
-.table td { border-color: rgba(0,255,65,0.15) !important; }
-
 /* Badges */
 .badge { background-color: #004411 !important; color: #00ff41 !important; }
 
-/* Toast / alerts */
+/* Alerts */
 .alert-info { background: rgba(0,255,65,0.1) !important; border-color: rgba(0,255,65,0.3) !important; color: #00ff41 !important; }
 .alert-danger { background: rgba(255,68,68,0.1) !important; border-color: rgba(255,68,68,0.3) !important; color: #ff4444 !important; }
 
@@ -150,5 +228,31 @@ body::before {
 ::-webkit-scrollbar-thumb { background: #004411; border-radius: 2px; }
 ::-webkit-scrollbar-thumb:hover { background: #00cc33; }
 
-/* Footer */
-.footer, footer { background: #0a0a0a !important; border-top: 1px solid rgba(0,255,65,0.2) !important; }
+/* Nav tabs/filters */
+.nav-tabs .nav-link {
+  color: #446644 !important;
+  border-color: transparent !important;
+}
+.nav-tabs .nav-link:hover {
+  color: #00ff41 !important;
+  border-color: rgba(0,255,65,0.3) !important;
+}
+.nav-tabs .nav-link.active {
+  color: #00ff41 !important;
+  background: #111111 !important;
+  border-color: #00ff41 #00ff41 #111111 !important;
+}
+
+/* Pagination */
+.page-link {
+  background: #111111 !important;
+  border-color: rgba(0,255,65,0.2) !important;
+  color: #00ff41 !important;
+}
+.page-link:hover {
+  background: #004411 !important;
+}
+.page-item.active .page-link {
+  background: #00ff41 !important;
+  color: #0a0a0a !important;
+}
